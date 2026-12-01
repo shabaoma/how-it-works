@@ -71,6 +71,7 @@
   });
 
   dialog.addEventListener('keydown', event => {
+    event.stopPropagation();
     if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const links = [...results.querySelectorAll('a')];
     const index = links.indexOf(document.activeElement);
