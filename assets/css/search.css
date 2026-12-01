@@ -2,12 +2,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
 }
 
 .search-trigger, .search-close {
-  min-height: 44px;
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--ink);
@@ -16,10 +17,12 @@
 }
 
 .search-trigger:not([hidden]) {
-  display: inline-flex;
+  display: inline-grid;
+  grid-template-columns: 18px 1fr auto;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  inline-size: 8em;
+  gap: 6px;
+  padding: 4px 10px;
   border-radius: 999px;
 }
 
@@ -29,7 +32,8 @@
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 4px;
-  padding-inline: 5px;
+  padding-inline: 4px;
+  font-size: 12px;
 }
 
 @media (pointer: coarse) {
@@ -37,10 +41,14 @@
 }
 
 .search-dialog {
+  --search-top: 27vh;
+  --search-top: 27dvh;
+  inset-block: var(--search-top) auto;
+  margin-block: 0;
   width: min(580px, calc(100% - 32px));
   max-width: none;
-  max-height: calc(100% - 32px);
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100vh - var(--search-top) - 16px);
+  max-height: calc(100dvh - var(--search-top) - 16px);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 0;
@@ -50,13 +58,14 @@
 }
 
 .search-dialog::backdrop { background: #1c243080; }
-body:has(.search-dialog[open]) { overflow: hidden; }
+:root { scrollbar-gutter: stable; }
+:root:has(.search-dialog[open]) { overflow: hidden; }
 
 .search-panel {
   display: flex;
   flex-direction: column;
-  max-height: min(640px, calc(100vh - 34px));
-  max-height: min(640px, calc(100dvh - 34px));
+  max-height: min(640px, calc(100vh - var(--search-top) - 18px));
+  max-height: min(640px, calc(100dvh - var(--search-top) - 18px));
   padding: 16px;
 }
 
@@ -65,12 +74,13 @@ body:has(.search-dialog[open]) { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
   font-weight: 650;
 }
 
 .search-close {
   flex: 0 0 44px;
+  min-height: 44px;
   border-radius: 10px;
   font-size: 24px;
 }
@@ -85,7 +95,7 @@ body:has(.search-dialog[open]) { overflow: hidden; }
   color: var(--ink);
 }
 
-.search-status { margin: 8px 0 0; color: var(--muted); }
+.search-status { margin: 12px 0 0; color: var(--muted); }
 .search-status:empty { margin: 0; }
 .search-results:empty { display: none; }
 
