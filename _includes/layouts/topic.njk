@@ -19,6 +19,8 @@
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
   <link rel="stylesheet" href="{{ assetPrefix }}assets/css/bootstrap-grid.min.css">
   <link rel="stylesheet" href="{{ assetPrefix }}assets/css/site.css">
+  <link rel="stylesheet" href="{{ assetPrefix }}assets/css/search.css">
+  <script defer src="{{ assetPrefix }}assets/js/search.js"></script>
   {% if topicScript or localizedTopic %}
   <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   {% if localizedTopic %}<script>window.topicData = {{ localizedTopic | jsonForScript | safe }};</script>{% else %}<script defer src="assets/js/topics/{{ topicScript }}.js"></script>{% endif %}
@@ -43,15 +45,18 @@
     </aside>
     <div class="page-content">
       <header>
-        <nav class="language-switch" aria-label="{{ locale.ui.language }}">
-          {% for language in locales | reverse %}
-            {% set available = currentUrl == 'index.html' %}
-            {% for item in language.topics %}{% if item.url == currentUrl %}{% set available = true %}{% endif %}{% endfor %}
-            {% if available %}
-              {% if language.code == locale.code %}<span aria-current="true" lang="{{ language.code }}">{{ language.name }}</span>{% else %}<a href="{{ assetPrefix }}{{ (language.prefix + '/') if language.prefix else '' }}{{ currentUrl }}" lang="{{ language.code }}">{{ language.name }}</a>{% endif %}
-            {% endif %}
-          {% endfor %}
-        </nav>
+        <div class="header-tools">
+          {% include "parts/search.njk" %}
+          <nav class="language-switch" aria-label="{{ locale.ui.language }}">
+            {% for language in locales | reverse %}
+              {% set available = currentUrl == 'index.html' %}
+              {% for item in language.topics %}{% if item.url == currentUrl %}{% set available = true %}{% endif %}{% endfor %}
+              {% if available %}
+                {% if language.code == locale.code %}<span aria-current="true" lang="{{ language.code }}">{{ language.name }}</span>{% else %}<a href="{{ assetPrefix }}{{ (language.prefix + '/') if language.prefix else '' }}{{ currentUrl }}" lang="{{ language.code }}">{{ language.name }}</a>{% endif %}
+              {% endif %}
+            {% endfor %}
+          </nav>
+        </div>
         <h1>{{ heading }}</h1>
         <p class="lead">{{ lead | safe }}</p>
         <p class="updated">{{ locale.ui.updated }}: <time datetime="{{ localizedPage.updated }}">{{ localizedPage.updated }}</time></p>
