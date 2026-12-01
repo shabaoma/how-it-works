@@ -2,7 +2,7 @@ const topicDefinitions = require('./topics');
 const localeDefinitions = require('./locales');
 const sideMenu = require('./side-menu');
 // Update when the home page content or topic listing changes.
-const homeUpdated = '2026-11-25';
+const homeUpdated = '2026-12-01';
 const validDate = value => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(value + 'T00:00:00Z');
@@ -56,6 +56,21 @@ const locales = localeDefinitions.map(locale => {
   return { ...locale, menuGroups: localizedMenuGroups, topics: localizedMenuGroups.flatMap(group => group.topics) };
 });
 const defaultLocale = locales[0];
+const searchIndexes = Object.fromEntries(locales.map(locale => [
+  locale.code,
+  locale.topics.map(topic => {
+    const translations = localeDefinitions.map(language => language.topics[topic.key]);
+    return {
+      url: topic.url,
+      title: topic.heading || topic.title,
+      description: topic.description,
+      names: translations.flatMap(item => [item.title, item.heading, item.label]).filter(Boolean),
+      text: translations.flatMap(item => [
+        item.description, item.lead, ...(item.steps || []).map(step => step.title)
+      ]).filter(Boolean).join(' ')
+    };
+  })
+]));
 const localizedPages = locales.flatMap(locale => [
   { locale, topic: null, updated: homeUpdated, url: `${locale.prefix ? locale.prefix + '/' : ''}index.html` },
   ...locale.topics.map(topic => ({ locale, topic, updated: topic.updated, url: `${locale.prefix ? locale.prefix + '/' : ''}${topic.url}` }))
@@ -64,6 +79,7 @@ module.exports = function (config) {
   config.ignores.add('templates/**');
   config.addGlobalData('topics', defaultLocale.topics);
   config.addGlobalData('locales', locales);
+  config.addGlobalData('searchIndexes', searchIndexes);
   config.addGlobalData('defaultLocale', defaultLocale);
   config.addGlobalData('localizedPages', localizedPages);
   config.addGlobalData('legacyPages', [
